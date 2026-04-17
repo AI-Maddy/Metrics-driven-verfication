@@ -1,0 +1,278 @@
+site_name: "Metrics-Driven Verification"
+site_description: "C++ Verification & Validation — Safety-Critical, Embedded, System, Patterns"
+site_author: "Madhavan"
+site_url: https://madhavan.github.io/Metrics-driven-verfication/
+
+repo_name: Metrics-driven-verfication
+repo_url: https://github.com/madhavan/Metrics-driven-verfication
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+site_dir: site
+
+# ── Theme ────────────────────────────────────────────────────────────────────
+theme:
+  name: material
+  custom_dir: docs/overrides
+  language: en
+
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+  logo: assets/logo.svg
+  favicon: assets/favicon.png
+
+  features:
+    # Navigation
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+
+    # Table of contents
+    - toc.follow
+    - toc.integrate
+
+    # Search
+    - search.suggest
+    - search.highlight
+    - search.share
+
+    # Content
+    - content.tabs.link
+    - content.code.copy
+    - content.code.annotate
+    - content.tooltips
+    - content.action.edit
+    - content.action.view
+
+    # Header
+    - header.autohide
+
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil
+    view: material/eye
+    admonition:
+      note: octicons/tag-16
+      abstract: octicons/checklist-16
+      info: octicons/info-16
+      tip: octicons/squirrel-16
+      success: octicons/check-16
+      question: octicons/question-16
+      warning: octicons/alert-16
+      failure: octicons/x-circle-16
+      danger: octicons/zap-16
+      bug: octicons/bug-16
+      example: octicons/beaker-16
+      quote: octicons/quote-16
+
+# ── Extra CSS & JS ───────────────────────────────────────────────────────────
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+# ── Plugins ──────────────────────────────────────────────────────────────────
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+  - awesome-pages
+  - minify:
+      minify_html: true
+      minify_js: false
+      minify_css: false
+
+# ── Markdown Extensions ──────────────────────────────────────────────────────
+markdown_extensions:
+  # Built-in
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: Anchor link to this section
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+  # Pymdown
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+      use_pygments: true
+      auto_title: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      repo_url_shorthand: true
+      user: madhavan
+      repo: Metrics-driven-verfication
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      check_paths: true
+      auto_append:
+        - docs/includes/abbreviations.md
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: false
+  - pymdownx.tilde
+
+# ── Extra Variables ──────────────────────────────────────────────────────────
+extra:
+  version:
+    provider: mike
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/madhavan
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com
+
+  analytics:
+    feedback:
+      title: Was this page helpful?
+      ratings:
+        - icon: material/thumb-up-outline
+          name: This page was helpful
+          data: 1
+          note: >-
+            Thanks for your feedback!
+        - icon: material/thumb-down-outline
+          name: This page could be improved
+          data: 0
+          note: >-
+            Thanks for the feedback — let us know how to improve.
+
+  tags:
+    Safety: safety
+    Embedded: embedded
+    Realtime: realtime
+    Automotive: automotive
+    Avionics: avionics
+    Medical: medical
+    Security: security
+    Pattern: pattern
+    C++20: cpp20
+    ASIL: asil
+    IEC61508: iec
+
+# ── Navigation ───────────────────────────────────────────────────────────────
+nav:
+  - Home: index.md
+  - 🗺️ Overview:
+    - overview/index.md
+    - Strategy: overview/vnv-strategy.md
+    - Basics: overview/vnv-basics.md
+    - C++ Verification: overview/cpp-verification.md
+    - Module Catalogue: overview/considered-modules.md
+    - Use Cases: overview/use-cases.md
+    - Folder Structure: overview/folder-structure.md
+  - 📊 Metrics:
+    - metrics/index.md
+    - Full Metrics Matrix: metrics/full-matrix.md
+  - 🧩 Modules:
+    - modules/index.md
+    - 🛡️ Safety-Critical:
+      - modules/safety-critical/index.md
+      - Automotive: modules/safety-critical/automotive.md
+      - Avionics: modules/safety-critical/avionics.md
+      - Medical: modules/safety-critical/medical.md
+      - Robotics: modules/safety-critical/robotics.md
+      - Oil & Gas: modules/safety-critical/oilandgas.md
+    - ⚙️ Embedded & RT:
+      - modules/embedded/index.md
+      - Embedded Core: modules/embedded/embedded-core.md
+      - Embedded OS: modules/embedded/embedded-os.md
+      - Real-Time: modules/embedded/realtime.md
+      - Hardware HAL: modules/embedded/hardware.md
+    - 🔀 Concurrency:
+      - modules/concurrency/index.md
+      - System Threading: modules/concurrency/system.md
+      - Concurrency: modules/concurrency/concurrency.md
+      - Parallel: modules/concurrency/parallel.md
+      - AMP / SMP: modules/concurrency/amp-smp.md
+    - 🏗️ Patterns:
+      - modules/patterns/index.md
+      - Behavioral: modules/patterns/behavioral.md
+      - Creational: modules/patterns/creational.md
+      - Structural: modules/patterns/structural.md
+      - C++ Idioms: modules/patterns/idioms.md
+    - 🔒 Security & Safety:
+      - modules/security/index.md
+      - Security: modules/security/security.md
+      - Sanitizers: modules/security/sanitizers.md
+      - Pitfalls: modules/security/pitfalls.md
+      - Fault Injection: modules/security/fault-injection.md
+    - 📡 Networking & DAQ:
+      - modules/networking/index.md
+      - Networking: modules/networking/networking.md
+      - Advanced Networking: modules/networking/networking-advanced.md
+      - DAQ: modules/networking/daq.md
+  - 🧪 Tests:
+    - tests/index.md
+    - Unit Tests: tests/unit.md
+    - SW-SW Integration: tests/integration-sw-sw.md
+    - Safety Cases: tests/safety-cases.md
+    - Mega Integration: tests/mega-integration.md
+  - 🃏 Flashcards:
+    - flashcards/index.md
+    - C++ Patterns Q&A: flashcards/patterns.md
+    - Testing Concepts: flashcards/testing.md
+    - Safety Standards: flashcards/safety-standards.md
+    - Sanitizers Q&A: flashcards/sanitizers.md
+  - ⚡ Quick Reference:
+    - reference/index.md
+    - TC-ID Index: reference/tc-id-index.md
+    - Cheat Sheet: reference/cheatsheet.md
+    - Standards Map: reference/standards-map.md

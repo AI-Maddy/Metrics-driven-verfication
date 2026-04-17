@@ -1,0 +1,4 @@
+# Ignore Metrics-driven-verfication/refs and its contents recursively
+/Metrics-driven-verfication/refs/
+# Ignore all Python files in the root folder
+/*.py
